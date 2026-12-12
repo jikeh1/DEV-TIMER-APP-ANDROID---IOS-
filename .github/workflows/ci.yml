@@ -89,3 +89,38 @@ jobs:
             -configuration Debug \
             ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Release Apple KMP XCFramework & unsigned IPA
+        run: |
+          ./gradlew :shared:assembleSharedReleaseXCFramework --no-daemon
+          rm -rf shared/build/XCFrameworks/debug/Shared.xcframework
+          cp -R shared/build/XCFrameworks/release/Shared.xcframework shared/build/XCFrameworks/debug/Shared.xcframework
+
+          xcodebuild archive \
+            -project iosApp/DevTimer.xcodeproj \
+            -scheme DevTimer \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -configuration Release \
+            -archivePath build/ios/DevTimer.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+          APP_DIR="build/ios/DevTimer.xcarchive/Products/Applications/DevTimer.app"
+          test -d "$APP_DIR"
+          test -f "$APP_DIR/dev_chart.csv"
+          test -f "$APP_DIR/alarm.wav"
+          test -d "$APP_DIR/PlugIns/DevTimerWidget.appex"
+
+          mkdir -p build/ios/ipa/Payload
+          cp -R "$APP_DIR" build/ios/ipa/Payload/
+          (cd build/ios/ipa && zip -qry ../DevTimer-unsigned.ipa Payload)
+          ls -lh build/ios/DevTimer-unsigned.ipa
+
+      - name: Upload unsigned iPhone IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: DevTimer-ios-unsigned-ipa
+          path: build/ios/DevTimer-unsigned.ipa
+          if-no-files-found: error
