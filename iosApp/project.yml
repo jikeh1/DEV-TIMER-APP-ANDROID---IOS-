@@ -13,8 +13,10 @@ targets:
       - path: DevTimer
         excludes:
           - "Resources/**"
+      - path: SharedLiveActivity
     resources:
       - path: DevTimer/Resources/alarm.wav
+      - path: DevTimer/Resources/Assets.xcassets
       - path: ../shared/src/commonMain/resources/dev_chart.csv
     settings:
       base:
@@ -24,12 +26,15 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_KEY_CFBundleDisplayName: "Dev Timer"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
         FRAMEWORK_SEARCH_PATHS:
@@ -43,5 +48,57 @@ targets:
       - sdk: UserNotifications.framework
       - sdk: AVFoundation.framework
       - sdk: SafariServices.framework
+      - sdk: ActivityKit.framework
       - framework: ../shared/build/XCFrameworks/debug/Shared.xcframework
         embed: false
+      - target: DevTimerWidget
+        embed: true
+
+  DevTimerWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DevTimerWidget
+        excludes:
+          - "Info.plist"
+      - path: SharedLiveActivity
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.devtimera.widget
+        PRODUCT_NAME: DevTimerWidget
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        INFOPLIST_FILE: DevTimerWidget/Info.plist
+        SKIP_INSTALL: YES
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+    dependencies:
+      - sdk: SwiftUI.framework
+      - sdk: WidgetKit.framework
+      - sdk: ActivityKit.framework
+
+  DevTimerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DevTimerTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.devtimera.tests
+        PRODUCT_NAME: DevTimerTests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+    dependencies:
+      - target: DevTimer
+
+schemes:
+  DevTimer:
+    build:
+      targets:
+        DevTimer: all
+        DevTimerWidget: all
+        DevTimerTests: [test]
+    test:
+      targets:
+        - DevTimerTests

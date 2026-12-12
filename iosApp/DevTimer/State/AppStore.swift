@@ -82,8 +82,59 @@ final class AppStore: ObservableObject {
         wasBwRunning = bwRunningNow
         wasC41Running = c41RunningNow
 
+        syncLiveActivities()
         objectWillChange.send()
         updateIdleTimer()
+    }
+
+    func syncLiveActivities() {
+        let bwSpec = bw.activeSpec
+        LiveActivityManager.sync(
+            modeId: "bw",
+            title: bwSpec.title,
+            subtitle: bwSpec.subtitle,
+            remainingSeconds: bw.timer.remainingSeconds,
+            isRunning: bw.timer.running,
+            isC41: false
+        )
+
+        let presets = bridge.c41TemperaturePresets()
+        let presetIdx = Int(c41.presetIndex)
+        let tempLabel = presets.indices.contains(presetIdx)
+            ? presets[presetIdx].label.components(separatedBy: " (").first ?? ""
+            : ""
+        LiveActivityManager.sync(
+            modeId: "c41",
+            title: c41.stage.title,
+            subtitle: "Roll #\(c41.rollsProcessed + 1) • \(tempLabel)",
+            remainingSeconds: c41.timer.remainingSeconds,
+            isRunning: c41.timer.running,
+            isC41: true
+        )
+    }
+
+    func endBwLiveActivity() {
+        LiveActivityManager.sync(
+            modeId: "bw",
+            title: bw.activeSpec.title,
+            subtitle: bw.activeSpec.subtitle,
+            remainingSeconds: 0,
+            isRunning: false,
+            isC41: false,
+            forceEnd: true
+        )
+    }
+
+    func endC41LiveActivity() {
+        LiveActivityManager.sync(
+            modeId: "c41",
+            title: c41.stage.title,
+            subtitle: "",
+            remainingSeconds: 0,
+            isRunning: false,
+            isC41: true,
+            forceEnd: true
+        )
     }
 
     func updateIdleTimer() {
@@ -97,6 +148,7 @@ final class AppStore: ObservableObject {
         bw.timer.tick()
         c41.timer.tick()
         saveSessions()
+        syncLiveActivities()
         objectWillChange.send()
         updateIdleTimer()
     }

@@ -109,6 +109,7 @@ struct C41View: View {
                 },
                 onReset: {
                     bridge.resetC41Timer(session: session)
+                    store.endC41LiveActivity()
                     store.saveSessions()
                 }
             )
@@ -258,7 +259,10 @@ struct C41View: View {
                     }
                 ),
                 in: -2.0...3.0,
-                step: 1.0
+                step: 1.0,
+                onEditingChanged: { editing in
+                    if !editing { store.saveSessions() }
+                }
             )
             .tint(palette.primary)
         }
@@ -363,6 +367,7 @@ struct C41View: View {
 
             Button {
                 bridge.resetC41Timer(session: session)
+                store.endC41LiveActivity()
                 store.saveSessions()
             } label: {
                 Label("Reset", systemImage: "arrow.counterclockwise")

@@ -97,6 +97,7 @@ struct BwView: View {
                     onReset: {
                         syncBwSpec(session: session, key: selectionKey, film: film, developer: developer, dilution: dilution, temperatureC: temperatureC, unit: unit, isRotary: isRotary, timerSeconds: timerSeconds)
                         bridge.resetBwTimer(session: session, key: selectionKey, seconds: timerSeconds)
+                        store.endBwLiveActivity()
                         store.saveSessions()
                     },
                     onEnlarge: {
@@ -177,6 +178,7 @@ struct BwView: View {
                 onReset: {
                     syncBwSpec(session: session, key: selectionKey, film: film, developer: developer, dilution: dilution, temperatureC: temperatureC, unit: unit, isRotary: isRotary, timerSeconds: timerSeconds)
                     bridge.resetBwTimer(session: session, key: selectionKey, seconds: timerSeconds)
+                    store.endBwLiveActivity()
                     store.saveSessions()
                 }
             )
@@ -349,7 +351,10 @@ struct BwView: View {
                         store.objectWillChange.send()
                     }
                 ),
-                in: isCelsius ? 10.0...30.0 : 50.0...86.0
+                in: isCelsius ? 10.0...30.0 : 50.0...86.0,
+                onEditingChanged: { editing in
+                    if !editing { store.saveSessions() }
+                }
             )
             .tint(palette.primary)
         }
@@ -400,7 +405,10 @@ struct BwView: View {
                     }
                 ),
                 in: -2.0...2.0,
-                step: 1.0
+                step: 1.0,
+                onEditingChanged: { editing in
+                    if !editing { store.saveSessions() }
+                }
             )
             .tint(palette.primary)
         }

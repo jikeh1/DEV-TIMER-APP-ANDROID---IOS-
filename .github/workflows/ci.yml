@@ -78,12 +78,14 @@ jobs:
           command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
           xcodegen generate --spec iosApp/project.yml
 
-      - name: Build iOS app for Simulator
+      - name: Build & test iOS app on Simulator
         run: |
-          xcodebuild build \
+          SIM_ID=$(xcrun simctl list devices available --json | python3 -c "import json,sys; devs=[d for r in json.load(sys.stdin)['devices'].values() for d in r if d.get('isAvailable') and 'iPhone' in d.get('name','')]; print(devs[-1]['udid'])")
+          echo "Using Simulator UDID: $SIM_ID"
+          xcodebuild test \
             -project iosApp/DevTimer.xcodeproj \
             -scheme DevTimer \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination "id=$SIM_ID" \
             -configuration Debug \
             ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO
