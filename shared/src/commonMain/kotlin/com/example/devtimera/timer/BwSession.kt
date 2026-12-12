@@ -13,6 +13,7 @@ import com.example.devtimera.TimerMode
 import com.example.devtimera.TimerSnapshot
 import com.example.devtimera.TimerSyncPayload
 import com.example.devtimera.domain.AiFallbackResult
+import com.example.devtimera.domain.ChartEntry
 import com.example.devtimera.domain.DevelopmentChart
 import com.example.devtimera.domain.TemperatureUnit
 import com.example.devtimera.domain.adjustedMinutes
@@ -57,9 +58,9 @@ class BwSession(
     clock: () -> Long,
     private val scope: CoroutineScope?,
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val initialEntry: ChartEntry = DevelopmentChart.entries.first(),
     private val onSync: (TimerMode, String) -> Unit = { _, _ -> }
 ) {
-    private val initialEntry = DevelopmentChart.entries.first()
 
     var selectedFilm by mutableStateOf(initialEntry.film)
     var selectedDeveloper by mutableStateOf(initialEntry.developer)

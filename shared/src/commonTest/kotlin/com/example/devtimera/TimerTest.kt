@@ -2,6 +2,7 @@ package com.example.devtimera
 
 import com.example.devtimera.domain.AiFallbackResult
 import com.example.devtimera.domain.C41Stage
+import com.example.devtimera.domain.ChartEntry
 import com.example.devtimera.timer.BwSession
 import com.example.devtimera.timer.C41Session
 import com.example.devtimera.timer.RollStore
@@ -34,8 +35,13 @@ class TimerTest {
 
     private val alarm = FakeAlarm()
     private val store = FakeStore()
+    private val testEntry = ChartEntry("Kodak Tri-X 400", "Kodak D-76", "Stock", 6.75)
 
     private fun c41() = C41Session(store, alarm, { now }, null)
+    private fun bw(
+        scope: CoroutineScope? = null,
+        io: CoroutineDispatcher = Dispatchers.Unconfined
+    ) = BwSession(alarm, { now }, scope, io, initialEntry = testEntry)
 
     private fun C41Session.runStage() {
         toggleTimer()
@@ -111,7 +117,7 @@ class TimerTest {
 
     @Test
     fun blackAndWhiteStartReloadsOnlyWhenSettingsChanged() {
-        val session = BwSession(alarm, { now }, null)
+        val session = bw()
         session.toggleTimer(listOf("a"), 600)
         now += 100_000
         session.toggleTimer(listOf("a"), 600)
@@ -171,11 +177,11 @@ class TimerTest {
 
     @Test
     fun restoredPausedBlackAndWhiteTimerResumes() {
-        val first = BwSession(alarm, { now }, null)
+        val first = bw()
         first.toggleTimer(listOf("a"), 600)
         now += 100_000
         first.toggleTimer(listOf("a"), 600)
-        val second = BwSession(alarm, { now }, null)
+        val second = bw()
         second.restore(first.snapshot(5_000_000), 9_000_000)
         assertFalse(second.timer.running)
         second.toggleTimer(listOf("a"), 600)
@@ -191,7 +197,7 @@ class TimerTest {
     }
 
     private val network = HeldDispatcher()
-    private fun onlineSession() = BwSession(alarm, { now }, CoroutineScope(Dispatchers.Unconfined), network)
+    private fun onlineSession() = bw(CoroutineScope(Dispatchers.Unconfined), network)
 
     private fun answer(minutes: Double) =
         AiFallbackResult(true, minutes, 20.0, "1:1", "", "medium", "")

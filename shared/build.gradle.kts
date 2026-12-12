@@ -28,7 +28,6 @@ kotlin {
     iosSimulatorArm64()
     watchosArm64()
     watchosSimulatorArm64()
-    watchosDeviceArm64()
 
     sourceSets {
         commonMain.dependencies {

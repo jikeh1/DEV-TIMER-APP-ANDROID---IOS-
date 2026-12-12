@@ -28,6 +28,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+
       - name: Run Android & shared tests and build APKs
         run: ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleDebug :wear:assembleDebug --no-daemon
 
@@ -68,5 +71,4 @@ jobs:
             :shared:watchosSimulatorArm64Test \
             :shared:compileKotlinIosArm64 \
             :shared:compileKotlinWatchosArm64 \
-            :shared:compileKotlinWatchosDeviceArm64 \
             --no-daemon
