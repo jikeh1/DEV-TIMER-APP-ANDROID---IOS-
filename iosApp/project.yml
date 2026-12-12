@@ -11,13 +11,9 @@ targets:
     platform: iOS
     sources:
       - path: DevTimer
-        excludes:
-          - "Resources/**"
       - path: SharedLiveActivity
-    resources:
-      - path: DevTimer/Resources/alarm.wav
-      - path: DevTimer/Resources/Assets.xcassets
       - path: ../shared/src/commonMain/resources/dev_chart.csv
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.devtimera
