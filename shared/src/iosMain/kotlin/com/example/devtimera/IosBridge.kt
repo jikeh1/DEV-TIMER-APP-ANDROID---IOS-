@@ -2,6 +2,7 @@ package com.example.devtimera
 
 import com.example.devtimera.data.queryDirectGemini
 import com.example.devtimera.data.testGeminiApiKey
+import com.example.devtimera.domain.AiFallbackResult
 import com.example.devtimera.domain.C41Stage
 import com.example.devtimera.domain.C41TempPreset
 import com.example.devtimera.domain.CS41_TEMPERATURE_PRESETS
