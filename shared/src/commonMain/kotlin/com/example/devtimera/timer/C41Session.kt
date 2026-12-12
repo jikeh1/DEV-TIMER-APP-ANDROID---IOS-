@@ -39,6 +39,7 @@ class C41Session(
     alarm: TimerAlarm,
     clock: () -> Long,
     scope: CoroutineScope?,
+    private val onChanged: () -> Unit = {},
     private val onSync: (TimerMode, String) -> Unit = { _, _ -> }
 ) {
     val stages = listOf(C41Stage.DEVELOPER, C41Stage.BLIX, C41Stage.WASH, C41Stage.STABILIZER)
@@ -71,7 +72,7 @@ class C41Session(
             C41Stage.STABILIZER -> CineStillCs41Kinetics.calculateStabilizerSeconds()
         }
 
-    val timer = TimerController(alarm, clock, scope) { onStageFinished() }
+    val timer = TimerController(alarm, clock, scope, onChanged = onChanged) { onStageFinished() }
     private var loadedSettings = 0 to 0
 
     init {
@@ -120,11 +121,13 @@ class C41Session(
         rollsProcessed = count.coerceAtLeast(0)
         store.rolls = rollsProcessed
         if (rollsProcessed == 0) developerDone = false
+        onChanged()
     }
 
     fun updateMaxRolls(count: Int) {
         maxRolls = count.coerceIn(1, 50)
         store.maxRolls = maxRolls
+        onChanged()
     }
 
     fun applyRemoteCommand(action: SyncAction) {
@@ -178,6 +181,7 @@ class C41Session(
         developerDone = saved.developerDone
         loadedSettings = stageIndex to stageSeconds
         timer.restore(saved.timer, nowEpochMs, "${stage.title} is finished.")
+        onChanged()
     }
 
     private fun onStageFinished() {

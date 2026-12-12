@@ -64,11 +64,25 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Test & compile Apple KMP targets
+      - name: Test & build Apple KMP XCFramework
         run: |
           ./gradlew \
             :shared:iosSimulatorArm64Test \
             :shared:watchosSimulatorArm64Test \
-            :shared:compileKotlinIosArm64 \
             :shared:compileKotlinWatchosArm64 \
+            :shared:assembleSharedDebugXCFramework \
             --no-daemon
+
+      - name: Generate Xcode project with XcodeGen
+        run: |
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate --spec iosApp/project.yml
+
+      - name: Build iOS app for Simulator
+        run: |
+          xcodebuild build \
+            -project iosApp/DevTimer.xcodeproj \
+            -scheme DevTimer \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO

@@ -1,6 +1,4 @@
-package com.example.devtimera.ui.bw
-
-import com.example.devtimera.domain.DevelopmentChart
+package com.example.devtimera.domain
 
 // What the dropdowns offer: everything in the chart, plus common products that are not in it.
 
@@ -27,16 +25,16 @@ private val COMMON_DILUTIONS = listOf(
 )
 
 // Built once, not on every screen update
-internal val availableFilms: List<String> by lazy {
+val availableFilms: List<String> by lazy {
     (DevelopmentChart.entries.map { it.film } + STANDARD_FILMS).distinct().sorted()
 }
 
-internal val availableDevelopers: List<String> by lazy {
+val availableDevelopers: List<String> by lazy {
     (DevelopmentChart.entries.map { it.developer } + STANDARD_DEVELOPERS).distinct().sorted()
 }
 
 /** The chart's dilutions for this pair, or the common ones when the chart has none. */
-internal fun dilutionsFor(film: String, developer: String): List<String> =
+fun dilutionsFor(film: String, developer: String): List<String> =
     DevelopmentChart.entries
         .filter { it.film == film && it.developer == developer }
         .map { it.dilution }

@@ -26,6 +26,7 @@ class TimerController(
     private val alarm: TimerAlarm,
     private val clock: () -> Long,
     private val scope: CoroutineScope?,
+    private val onChanged: () -> Unit = {},
     private val onTick: () -> Unit = {},
     private val onFinished: () -> Unit = {}
 ) {
@@ -108,7 +109,11 @@ class TimerController(
     fun tick() {
         if (!running) return
         if (countdown.remainingMs(clock()) > 0) {
-            remainingSeconds = countdown.remainingSeconds(clock())
+            val nextSeconds = countdown.remainingSeconds(clock())
+            if (nextSeconds != remainingSeconds) {
+                remainingSeconds = nextSeconds
+                onChanged()
+            }
             onTick()
         } else {
             update(Countdown())
@@ -134,5 +139,6 @@ class TimerController(
         }
         running = next.isRunning
         remainingSeconds = next.remainingSeconds(clock())
+        onChanged()
     }
 }

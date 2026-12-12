@@ -30,9 +30,12 @@ import com.example.devtimera.TimerMode
 import com.example.devtimera.data.queryDirectGemini
 import com.example.devtimera.domain.DevelopmentChart
 import com.example.devtimera.domain.adjustedMinutes
+import com.example.devtimera.domain.availableDevelopers
+import com.example.devtimera.domain.availableFilms
 import com.example.devtimera.domain.calculatePhotographicTime
 import com.example.devtimera.domain.celsiusFrom
 import com.example.devtimera.domain.datasheetAgitationSchedule
+import com.example.devtimera.domain.dilutionsFor
 import com.example.devtimera.domain.displayTemperature
 import com.example.devtimera.domain.getAgitationRegimen
 import com.example.devtimera.shared.R as SharedR

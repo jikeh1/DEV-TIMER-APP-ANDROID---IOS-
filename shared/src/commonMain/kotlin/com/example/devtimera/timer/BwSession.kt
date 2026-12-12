@@ -59,6 +59,7 @@ class BwSession(
     private val scope: CoroutineScope?,
     private val io: CoroutineDispatcher = Dispatchers.Default,
     private val initialEntry: ChartEntry = DevelopmentChart.entries.first(),
+    private val onChanged: () -> Unit = {},
     private val onSync: (TimerMode, String) -> Unit = { _, _ -> }
 ) {
 
@@ -95,17 +96,19 @@ class BwSession(
     )
         private set
 
-    val timer = TimerController(alarm, clock, scope) { onSync(TimerMode.BW, "phone") }
+    val timer = TimerController(alarm, clock, scope, onChanged = onChanged) { onSync(TimerMode.BW, "phone") }
     private var lookupNumber = 0
 
     fun updateSpec(spec: BwTimerSpec) {
         activeSpec = spec
+        onChanged()
     }
 
     fun resetTimer(key: List<Any>, seconds: Int, syncSource: String = "phone") {
         timer.load(seconds)
         timerKey = key
         onSync(TimerMode.BW, syncSource)
+        onChanged()
     }
 
     /** Pausing always works. Starting after the settings changed loads the new time. */
@@ -142,6 +145,7 @@ class BwSession(
         aiKey = saved.aiKey
         latestAiResult = saved.latestAiResult
         timer.restore(saved.timer, nowEpochMs, "Black & white development is finished.")
+        onChanged()
     }
 
     fun applyRemoteCommand(action: SyncAction) {
@@ -202,6 +206,7 @@ class BwSession(
         aiError = null
         latestAiResult = offline()
         aiLoading = online != null && scope != null
+        onChanged()
         if (online == null) return
         scope?.launch {
             val answer = try {
@@ -218,6 +223,7 @@ class BwSession(
                 aiError = "Gemini did not return a time. Showing the offline answer."
             }
             aiLoading = false
+            onChanged()
         }
     }
 }
