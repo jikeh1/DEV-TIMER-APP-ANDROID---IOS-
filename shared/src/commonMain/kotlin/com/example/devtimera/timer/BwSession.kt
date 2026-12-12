@@ -57,7 +57,7 @@ class BwSession(
     alarm: TimerAlarm,
     clock: () -> Long,
     private val scope: CoroutineScope?,
-    private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val io: CoroutineDispatcher = Dispatchers.Default,
     private val initialEntry: ChartEntry = DevelopmentChart.entries.first(),
     private val onSync: (TimerMode, String) -> Unit = { _, _ -> }
 ) {
