@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android & Wear OS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run Android & shared tests and build APKs
+        run: ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleDebug :wear:assembleDebug --no-daemon
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-reports
+          path: |
+            shared/build/reports/tests/
+            app/build/reports/tests/
+
+  apple:
+    name: iOS & watchOS KMP
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Test & compile Apple KMP targets
+        run: |
+          ./gradlew \
+            :shared:iosSimulatorArm64Test \
+            :shared:watchosSimulatorArm64Test \
+            :shared:compileKotlinIosArm64 \
+            :shared:compileKotlinWatchosArm64 \
+            :shared:compileKotlinWatchosDeviceArm64 \
+            --no-daemon
+
+      # Phase 2 (once iosApp/ is added):
+      # - name: Build iOS app in Xcode
+      #   run: |
+      #     xcodebuild build \
+      #       -project iosApp/iosApp.xcodeproj \
+      #       -scheme iosApp \
+      #       -destination 'platform=iOS Simulator,name=iPhone 16' \
+      #       CODE_SIGNING_ALLOWED=NO
