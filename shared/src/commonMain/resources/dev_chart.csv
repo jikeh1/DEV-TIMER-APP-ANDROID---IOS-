@@ -1,0 +1,121 @@
+film,developer,dilution,minutes,temperature_c,source_url
+Kodak Tri-X 400,Kodak D-76,Stock,6.75,20.0,https://business.kodakmoments.com/sites/default/files/files/resources/f4017_TriX.pdf
+Kodak Tri-X 400,Kodak D-76,1:1,9.75,20.0,https://business.kodakmoments.com/sites/default/files/files/resources/f4017_TriX.pdf
+Kodak Tri-X 400,Ilford ID-11,Stock,7.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kodak Tri-X 400,Ilford ID-11,1:1,10.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kodak Tri-X 400,Kodak HC-110,B,3.75,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf
+Kodak Tri-X 400,Kodak HC-110,H,7.5,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Kodak Tri-X 400,Kodak HC-110,A,2.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf
+Kodak Tri-X 400,Kodak HC-110,E,5.5,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Kodak Tri-X 400,Kodak XTOL,Stock,6.5,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak Tri-X 400,Kodak XTOL,1:1,9.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak Tri-X 400,Rodinal,1:25,7.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Kodak Tri-X 400,Rodinal,1:50,13.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Kodak Tri-X 400,Ilford Ilfotec DD-X,1:4,8.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kodak Tri-X 400,F76+,Stock,7.0,20.0,
+Kodak Tri-X 400,F76+,1:9,10.0,20.0,
+Kodak T-Max 100,Kodak D-76,Stock,6.5,20.0,https://business.kodakmoments.com/sites/default/files/files/resources/f4016_TMax_100.pdf
+Kodak T-Max 100,Kodak D-76,1:1,9.0,20.0,https://business.kodakmoments.com/sites/default/files/files/resources/f4016_TMax_100.pdf
+Kodak T-Max 100,Kodak T-Max Dev,1:4,6.5,20.0,https://business.kodakmoments.com/sites/default/files/files/resources/f4016_TMax_100.pdf
+Kodak T-Max 100,Kodak T-Max Dev,1:7,9.75,20.0,https://crawfordphotoschool.com/film/developing.php
+Kodak T-Max 100,Kodak XTOL,Stock,6.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak T-Max 100,Kodak XTOL,1:1,8.5,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak T-Max 100,Kodak HC-110,B,6.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf
+Kodak T-Max 100,Rodinal,1:50,12.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Kodak T-Max 400,Kodak D-76,Stock,7.5,20.0,https://business.kodakmoments.com/sites/default/files/files/products/f4043_tmax_400.pdf
+Kodak T-Max 400,Kodak D-76,1:1,9.5,20.0,https://business.kodakmoments.com/sites/default/files/files/products/f4043_tmax_400.pdf
+Kodak T-Max 400,Kodak T-Max Dev,1:4,6.75,20.0,https://business.kodakmoments.com/sites/default/files/files/products/f4043_tmax_400.pdf
+Kodak T-Max 400,Kodak XTOL,Stock,6.5,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak T-Max 400,Kodak XTOL,1:1,9.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak T-Max 400,Kodak HC-110,B,5.5,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf
+Kodak T-Max 400,Ilford Ilfotec DD-X,1:4,8.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kodak T-Max P3200,Kodak T-Max Dev,1:4,9.5,20.0,https://business.kodakmoments.com/sites/default/files/files/products/F4001.pdf
+Kodak T-Max P3200,Kodak D-76,1:1,13.0,20.0,https://business.kodakmoments.com/sites/default/files/files/products/F4001.pdf
+Kodak T-Max P3200,Kodak XTOL,1:1,11.5,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Kodak T-Max P3200,Kodak HC-110,B,10.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/j24.pdf
+Kodak Double-X 5222,Kodak D-76,Stock,7.0,20.0,https://www.kodak.com/content/products-brochures/Film/Processing-KODAK-Motion-Picture-Films-Module-15.pdf
+Kodak Double-X 5222,Kodak D-76,1:1,10.0,20.0,https://www.kodak.com/content/products-brochures/Film/Processing-KODAK-Motion-Picture-Films-Module-15.pdf
+Kodak Double-X 5222,Kodak HC-110,B,4.5,20.0,https://cinestillfilm.com/pages/bwxx-dev-times
+Kodak Double-X 5222,Rodinal,1:50,11.0,20.0,https://cinestillfilm.com/pages/bwxx-dev-times
+CineStill BwXX,Kodak D-76,Stock,7.0,20.0,https://cinestillfilm.com/pages/bwxx-dev-times
+CineStill BwXX,Kodak D-76,1:1,10.0,20.0,https://cinestillfilm.com/pages/bwxx-dev-times
+CineStill BwXX,Kodak HC-110,B,4.5,20.0,https://cinestillfilm.com/pages/bwxx-dev-times
+CineStill BwXX,Rodinal,1:50,11.0,20.0,https://cinestillfilm.com/pages/bwxx-dev-times
+CineStill BwXX,CineStill Df96,Stock,6.0,20.0,https://help.cinestillfilm.com/hc/en-us/articles/360025847011-Df96-Film-Speed-Compatibility-Chart
+Ilford HP5 Plus 400,Ilford ID-11,Stock,7.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Ilford ID-11,1:1,13.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Kodak D-76,Stock,7.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Kodak D-76,1:1,13.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Ilford Ilfotec DD-X,1:4,9.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Kodak HC-110,B,5.0,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Ilford HP5 Plus 400,Kodak HC-110,H,10.0,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Ilford HP5 Plus 400,Kodak XTOL,Stock,7.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Ilford HP5 Plus 400,Kodak XTOL,1:1,10.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Ilford HP5 Plus 400,Ilford Microphen,Stock,6.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Ilford Perceptol,1:1,13.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford HP5 Plus 400,Rodinal,1:25,6.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Ilford HP5 Plus 400,Rodinal,1:50,11.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Ilford FP4 Plus 125,Ilford ID-11,Stock,8.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford FP4 Plus 125,Ilford ID-11,1:1,11.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford FP4 Plus 125,Ilford Ilfotec DD-X,1:4,10.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford FP4 Plus 125,Kodak HC-110,B,6.0,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Ilford FP4 Plus 125,Kodak XTOL,1:1,9.0,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Ilford FP4 Plus 125,Ilford Perceptol,1:1,12.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford FP4 Plus 125,Rodinal,1:25,9.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Ilford FP4 Plus 125,Rodinal,1:50,15.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Ilford FP4 Plus 125,F76+,Stock,9.0,20.0,
+Ilford Pan F Plus 50,Ilford ID-11,1:1,8.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Pan F Plus 50,Ilford Ilfotec DD-X,1:4,8.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Pan F Plus 50,Rodinal,1:50,11.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Ilford Pan F Plus 50,Ilford Perceptol,1:1,10.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 100,Ilford ID-11,1:1,10.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 100,Ilford Ilfotec DD-X,1:4,8.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 100,Kodak XTOL,1:1,8.5,20.0,https://business.kodakmoments.com/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf
+Ilford Delta 100,Rodinal,1:50,9.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Ilford Delta 400,Ilford ID-11,1:1,12.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 400,Ilford Ilfotec DD-X,1:4,10.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 400,Ilford Microphen,Stock,6.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 3200,Ilford ID-11,1:1,13.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 3200,Ilford Ilfotec DD-X,1:4,10.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford Delta 3200,Ilford Microphen,Stock,9.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford SFX 200,Ilford ID-11,1:1,14.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Ilford SFX 200,Ilford Ilfotec DD-X,1:4,10.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Fujifilm Neopan 100 Acros II,Kodak D-76,Stock,7.0,20.0,https://asset.fujifilm.com/www/ca/files/2020-07/fb477bd9803b3c27ab592edcf9f3567c/AF3-0258E_PIB-NEOPAN-100-ACROSII-135-3_data-sheet.pdf
+Fujifilm Neopan 100 Acros II,Kodak D-76,1:1,10.5,20.0,https://asset.fujifilm.com/www/ca/files/2020-07/fb477bd9803b3c27ab592edcf9f3567c/AF3-0258E_PIB-NEOPAN-100-ACROSII-135-3_data-sheet.pdf
+Fujifilm Neopan 100 Acros II,Kodak T-Max Dev,1:4,6.5,20.0,https://asset.fujifilm.com/www/ca/files/2020-07/fb477bd9803b3c27ab592edcf9f3567c/AF3-0258E_PIB-NEOPAN-100-ACROSII-135-3_data-sheet.pdf
+Fujifilm Neopan 100 Acros II,Kodak HC-110,B,4.5,20.0,https://asset.fujifilm.com/www/ca/files/2020-07/fb477bd9803b3c27ab592edcf9f3567c/AF3-0258E_PIB-NEOPAN-100-ACROSII-135-3_data-sheet.pdf
+Fujifilm Neopan 100 Acros II,Rodinal,1:50,13.5,20.0,https://asset.fujifilm.com/www/ca/files/2020-07/fb477bd9803b3c27ab592edcf9f3567c/AF3-0258E_PIB-NEOPAN-100-ACROSII-135-3_data-sheet.pdf
+Fomapan 100 Classic,Ilford ID-11,1:1,9.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 100 Classic,Kodak D-76,1:1,9.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 100 Classic,Rodinal,1:50,9.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 200 Creative,Ilford ID-11,1:1,11.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 200 Creative,Kodak D-76,1:1,11.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 200 Creative,Rodinal,1:50,11.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 400 Action,Ilford ID-11,1:1,11.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 400 Action,Kodak D-76,1:1,11.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Fomapan 400 Action,Kodak HC-110,B,5.5,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Fomapan 400 Action,Rodinal,1:50,11.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Foma Retropan 320,Kodak D-76,1:1,10.0,20.0,https://www.foma.cz/en/catalogue_bw_photo_materials_and_developing_information
+Rollei RPX 100,Rollei RHS,Stock,8.0,20.0,https://www.rolleianalog.com/downloads/?lang=en
+Rollei RPX 100,Kodak D-76,1:1,8.5,20.0,https://www.rolleianalog.com/downloads/?lang=en
+Rollei RPX 100,Rodinal,1:50,10.0,20.0,https://www.rolleianalog.com/downloads/?lang=en
+Rollei RPX 400,Rollei RHS,Stock,10.0,20.0,https://www.rolleianalog.com/wp-content/uploads/2025/11/210721_RPX400_Data-Sheet_EN_2025.pdf
+Rollei RPX 400,Kodak D-76,1:1,11.0,20.0,https://www.rolleianalog.com/wp-content/uploads/2025/11/210721_RPX400_Data-Sheet_EN_2025.pdf
+Rollei RPX 400,Rodinal,1:50,14.0,20.0,https://www.rolleianalog.com/wp-content/uploads/2025/11/210721_RPX400_Data-Sheet_EN_2025.pdf
+Rollei Retro 80S,Rollei RHS,Stock,7.5,20.0,https://www.rolleianalog.com/wp-content/uploads/2021/02/RETRO80S_Datenblatt_EN_R012101.pdf
+Rollei Retro 80S,Rodinal,1:50,14.0,20.0,https://www.rolleianalog.com/wp-content/uploads/2021/02/RETRO80S_Datenblatt_EN_R012101.pdf
+Rollei Retro 80S,Kodak D-76,1:1,9.0,20.0,https://www.rolleianalog.com/wp-content/uploads/2021/02/RETRO80S_Datenblatt_EN_R012101.pdf
+ADOX CHS 100 II,Rodinal,1:50,10.5,20.0,https://www.adox.de/films/chs100ii-en/
+ADOX CHS 100 II,Kodak D-76,1:1,8.5,20.0,https://www.adox.de/films/chs100ii-en/
+ADOX CHS 100 II,Kodak XTOL,1:1,7.5,20.0,https://www.adox.de/films/chs100ii-en/
+Kentmere 100,Ilford ID-11,1:1,11.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kentmere 100,Kodak HC-110,B,7.0,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Kentmere 100,Rodinal,1:50,15.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Kentmere 400,Ilford ID-11,1:1,13.0,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kentmere 400,Kodak D-76,1:1,9.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Kentmere 400,Kodak HC-110,B,7.0,20.0,https://www.covingtoninnovations.com/hc110/index.html
+Kentmere 400,Ilford Ilfotec DD-X,1:4,11.5,20.0,https://www.ilfordphoto.com/wp/wp-content/uploads/2017/03/Film-processing-chart-.pdf
+Agfa APX 100,Rodinal,1:50,12.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Agfa APX 400,Rodinal,1:50,17.0,20.0,https://www.adox.de/adox-film-developer/rodinal-adonal/
+Bergger Pancro 400,Bergger Berspeed,Stock,11.0,20.0,
+JCH Streetpan 400,Kodak D-76,1:1,12.0,20.0,
